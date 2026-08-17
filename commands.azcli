@@ -1,0 +1,54 @@
+# Crear un entorno virtual
+python3 -m venv venv
+
+# Windows:
+venv\Scripts\activate
+
+# MacOS/Linux:
+source venv/bin/activate
+
+# Instalar dependencias
+pip3 install -r requirements.txt
+
+# Usar "Terminal|Split Terminal" para abrir dos terminales lado a lado. En la de
+# la izquierda ejecutar la versión ineficiente de la demo de consumo de CPU a
+# través del monitor de recursos; el monitor de recursos lanza la demo para
+# obtener el PID de ese proceso y poder monitorearlo.
+python3 monitor_resources.py -- python3 cpu_demo.py
+
+# En la de la derecha ejecutar a través del monitor de recursos la demo de
+# consumo eficiente de CPU. En este caso se ejecutan menos operaciones, pero
+# también es menor el consumo de CPU, y en consecuencia, de energía.
+python3 monitor_resources.py -- python3 cpu_demo.py efficient
+
+# Ahora en la de la izquierda ejecutar el monitor de recursos solamente
+python3 monitor_resources.py
+
+# En la de la derecha ejecutar primero la demo de consumo intensivo de disco.
+# Vean como aumenta el consumo de disco. Es probable que deban cancelar el
+# proceso con Ctrl+C.
+python3 disk_demo.py
+
+# Ahora ejecutar en la termina de la derecha la misma demo pero con consumo
+# eficiente de disco. Aunque escribe la misma cantidad de datos, lo hace de
+# forma más eficiente, termina más rápido, y en consecuencia, consume menos
+# energía.
+python3 disk_demo.py efficient
+
+# En una nueva terminal ejecutar el servidor web para la demo de red.
+python3 server_demo.py
+
+# Volver a la terminal dividida y en la de la izquierda ejecutar el monitor de
+# recursos nuevamente si no está ejecutándose; si está haciendo scroll, cancelar
+# con Ctrl+C y volver a ejecutar.
+python3 monitor_resources.py
+
+# En la terminal de la derecha ejecutar la demo de consumo intensivo de red.
+python3 net_demo.py
+
+# Una vez que termine, también en la terminal de la derecha, ejecutar la demo de
+# consumo eficiente de red.
+python3 net_demo.py efficient
+
+# Terminar la demo
+deactivate
